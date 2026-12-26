@@ -48,8 +48,8 @@
  docker rm -f $COUCHDB_CONTAINER > /dev/null 2>&1
  printf "\n${CYAN}Clean up complete.${PLAIN}\n"	
  		
- ## https://hub.docker.com/r/ibmcom/couchdb3
- DOCKER_IMAGE=ibmcom/couchdb3:latest
+ ## https://hub.docker.com/_/couchdb
+ DOCKER_IMAGE=couchdb:3.5
 
  ## pull latest couchdb3 image
  printf "\n${RED}>> Pulling ${DOCKER_IMAGE} image${PLAIN} ${GREEN}...${PLAIN}"
@@ -58,7 +58,7 @@
  printf "\n${CYAN}Image successfully built.${PLAIN}\n"
 
  ## run the container
- ## docker run -p 5984:5984 -d --name couchdb3 -e COUCHDB_USER=admin -e COUCHDB_PASSWORD=pass ibmcom/couchdb3:latest
+ ## docker run -p 5984:5984 -d --name couchdb3 -e COUCHDB_USER=admin -e COUCHDB_PASSWORD=pass couchdb:3.5
  printf "\n${RED}>> Starting the couchdb container${PLAIN} ${GREEN}...${PLAIN}"
  CONTAINER_STATUS=$(docker run -p $PORT:5984 --name $COUCHDB_CONTAINER -e COUCHDB_USER=$USER -e COUCHDB_PASSWORD=$PASSWORD -d ${DOCKER_IMAGE} 2>&1)
  if [[ "$CONTAINER_STATUS" == *"Error"* ]]; then

@@ -85,12 +85,12 @@ global.getDataSource = global.getSchema = function(customConfig, customClass) {
       const mo = self.selectModel(model);
       data[idName] = id.toString();
 
-      mo.db.get(id, function(err, doc) {
+      mo.db.get(String(id), function(err, doc) {
         if (err) return cb(err);
         data._rev = doc._rev;
         const saveHandler = function(err, id) {
           if (err) return cb(err);
-          mo.db.get(id, function(err, doc) {
+          mo.db.get(String(id), function(err, doc) {
             if (err) return cb(err);
             cb(null, self.fromDB(model, mo, doc));
           });

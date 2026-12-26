@@ -409,6 +409,28 @@ describe('cloudant connector', function() {
         });
     });
 
+    it('checks instances with numerical id (exists)', function(done) {
+      SimpleEmployee.exists(data[0].id, function(err, exists) {
+        should.not.exist(err);
+        should(exists).be.true();
+        done();
+      });
+    });
+
+    it('updates instances with numerical id (updateAttributes)',
+      function(done) {
+        SimpleEmployee.findById(data[0].id, function(err, instance) {
+          should.not.exist(err);
+          data[0].age = 46;
+          instance.updateAttributes({age: data[0].age}, function(err, result) {
+            should.not.exist(err);
+            should.equal(result.id, data[0].id);
+            should.equal(result.age, data[0].age);
+            done();
+          });
+        });
+      });
+
     it('destroy instances with numerical id (destroyById)', function(done) {
       SimpleEmployee.destroyById(data[1].id, function(err, result) {
         should.not.exist(err);
